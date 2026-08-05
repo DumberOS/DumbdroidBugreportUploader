@@ -1,0 +1,22 @@
+<resources>
+    <string name="app_name">DumberOS team</string>
+    <string name="upload_intro">Before sending the bugreport, tell us what went wrong.</string>
+    <string name="issue_label">Describe the issue</string>
+    <string name="issue_hint">What happened?</string>
+    <string name="email_label">Email (optional)</string>
+    <string name="email_hint">you@example.com</string>
+    <string name="send_button">Send bugreport</string>
+    <string name="upload_status_preparing">Preparing upload...</string>
+    <string name="upload_status_connecting">Connecting to the DumberOS team server...</string>
+    <string name="upload_status_complete">Bugreport uploaded.</string>
+    <string name="upload_notification_channel_name">Bugreport uploads</string>
+    <string name="upload_notification_in_progress">Uploading bugreport</string>
+    <string name="upload_notification_complete">Bugreport uploaded</string>
+    <string name="upload_notification_failed">Bugreport upload failed</string>
+    <string name="upload_error_missing_attachments">No bugreport attachment was provided.</string>
+    <string name="upload_error_invalid_request">The bugreport share request was invalid.</string>
+    <string name="upload_error_generic">Upload failed.</string>
+    <string name="upload_error_http">Upload failed with HTTP %1$d.</string>
+    <string name="upload_error_http_with_message">Upload failed with HTTP %1$d: %2$s</string>
+    <string name="upload_status_file">Uploading %1$s...</string>
+</resources>
