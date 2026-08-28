@@ -1,10 +1,13 @@
 <resources>
     <string name="app_name">DumberOS team</string>
-    <string name="upload_intro">Before sending the bugreport, tell us what went wrong.</string>
+    <string name="upload_intro">Review what will be sent, then tell us what went wrong.</string>
     <string name="issue_label">Describe the issue</string>
     <string name="issue_hint">What happened?</string>
     <string name="email_label">Email (optional)</string>
     <string name="email_hint">you@example.com</string>
+    <string name="privacy_title">Privacy notice</string>
+    <string name="privacy_notice">A full Android bugreport may contain sensitive information, including system and app logs, installed-app and network state, device identifiers, and recent diagnostic activity. This uploader sends the attached bugreport, device model, build fingerprint, Android share context, your description, and optional email address to the DumberOS team server.</string>
+    <string name="privacy_consent">I understand and consent to sending this diagnostic data to the DumberOS team.</string>
     <string name="send_button">Send bugreport</string>
     <string name="upload_status_preparing">Preparing upload...</string>
     <string name="upload_status_connecting">Connecting to the DumberOS team server...</string>
@@ -14,6 +17,7 @@
     <string name="upload_notification_complete">Bugreport uploaded</string>
     <string name="upload_notification_failed">Bugreport upload failed</string>
     <string name="upload_error_missing_attachments">No bugreport attachment was provided.</string>
+    <string name="upload_error_consent_required">Consent is required before sending the bugreport.</string>
     <string name="upload_error_invalid_request">The bugreport share request was invalid.</string>
     <string name="upload_error_generic">Upload failed.</string>
     <string name="upload_error_http">Upload failed with HTTP %1$d.</string>
