@@ -8,6 +8,7 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
+import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.ProgressBar;
 import android.widget.TextView;
@@ -18,6 +19,7 @@ import java.util.ArrayList;
 public class BugreportUploadActivity extends Activity {
     private static final String STATE_EMAIL = "email";
     private static final String STATE_ISSUE = "issue";
+    private static final String STATE_CONSENT = "consent";
     private static final String STATE_UPLOAD_STARTED = "upload_started";
 
     private final BroadcastReceiver mReceiver = new BroadcastReceiver() {
@@ -41,13 +43,12 @@ public class BugreportUploadActivity extends Activity {
             if (success) {
                 Toast.makeText(BugreportUploadActivity.this, message, Toast.LENGTH_LONG).show();
                 finish();
-            } else {
-                mSendButton.setEnabled(true);
             }
         }
     };
 
     private ArrayList<Uri> mAttachments;
+    private CheckBox mConsentCheck;
     private EditText mEmailInput;
     private EditText mIssueInput;
     private Button mSendButton;
@@ -62,6 +63,7 @@ public class BugreportUploadActivity extends Activity {
 
         mIssueInput = findViewById(R.id.issue_input);
         mEmailInput = findViewById(R.id.email_input);
+        mConsentCheck = findViewById(R.id.consent_check);
         mSendButton = findViewById(R.id.send_button);
         mProgressBar = findViewById(R.id.progress);
         mStatusView = findViewById(R.id.status);
@@ -74,11 +76,14 @@ public class BugreportUploadActivity extends Activity {
             mUploadStarted = savedInstanceState.getBoolean(STATE_UPLOAD_STARTED);
             mIssueInput.setText(savedInstanceState.getString(STATE_ISSUE, ""));
             mEmailInput.setText(savedInstanceState.getString(STATE_EMAIL, ""));
+            mConsentCheck.setChecked(savedInstanceState.getBoolean(STATE_CONSENT));
         }
+        mConsentCheck.setOnCheckedChangeListener((buttonView, isChecked) ->
+                updateSendButtonState());
 
         if (mAttachments.isEmpty()) {
             setInputsEnabled(false);
-            mSendButton.setEnabled(false);
+            updateSendButtonState();
             showStatus(getString(R.string.upload_error_missing_attachments));
         } else {
             setUploadingUi(mUploadStarted);
@@ -111,9 +116,10 @@ public class BugreportUploadActivity extends Activity {
             return;
         }
         mAttachments = extractAttachments(intent);
+        mConsentCheck.setChecked(false);
         final boolean hasAttachments = !mAttachments.isEmpty();
         setInputsEnabled(hasAttachments);
-        mSendButton.setEnabled(hasAttachments);
+        updateSendButtonState();
         if (!hasAttachments) {
             showStatus(getString(R.string.upload_error_missing_attachments));
             return;
@@ -125,6 +131,7 @@ public class BugreportUploadActivity extends Activity {
     protected void onSaveInstanceState(Bundle outState) {
         super.onSaveInstanceState(outState);
         outState.putBoolean(STATE_UPLOAD_STARTED, mUploadStarted);
+        outState.putBoolean(STATE_CONSENT, mConsentCheck.isChecked());
         outState.putString(STATE_ISSUE, mIssueInput.getText().toString());
         outState.putString(STATE_EMAIL, mEmailInput.getText().toString());
     }
@@ -132,6 +139,10 @@ public class BugreportUploadActivity extends Activity {
     private void startUpload() {
         if (mAttachments.isEmpty()) {
             showStatus(getString(R.string.upload_error_missing_attachments));
+            return;
+        }
+        if (!mConsentCheck.isChecked()) {
+            showStatus(getString(R.string.upload_error_consent_required));
             return;
         }
 
@@ -164,11 +175,17 @@ public class BugreportUploadActivity extends Activity {
     private void setInputsEnabled(boolean enabled) {
         mIssueInput.setEnabled(enabled);
         mEmailInput.setEnabled(enabled);
+        mConsentCheck.setEnabled(enabled);
+    }
+
+    private void updateSendButtonState() {
+        mSendButton.setEnabled(!mUploadStarted && !mAttachments.isEmpty()
+                && mConsentCheck.isChecked());
     }
 
     private void setUploadingUi(boolean uploading) {
         setInputsEnabled(!uploading);
-        mSendButton.setEnabled(!uploading && !mAttachments.isEmpty());
+        updateSendButtonState();
         mProgressBar.setVisibility(uploading ? View.VISIBLE : View.GONE);
     }
 
