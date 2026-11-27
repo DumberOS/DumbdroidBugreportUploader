@@ -6,7 +6,9 @@ import android.content.Intent;
 import android.content.IntentFilter;
 import android.net.Uri;
 import android.os.Bundle;
+import android.text.InputType;
 import android.view.View;
+import android.view.inputmethod.EditorInfo;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ProgressBar;
@@ -62,6 +64,10 @@ public class BugreportUploadActivity extends Activity {
 
         mIssueInput = findViewById(R.id.issue_input);
         mEmailInput = findViewById(R.id.email_input);
+        mEmailInput.setInputType(InputType.TYPE_CLASS_TEXT
+                | InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS);
+        mEmailInput.setSingleLine(true);
+        mEmailInput.setImeOptions(EditorInfo.IME_ACTION_DONE);
         mSendButton = findViewById(R.id.send_button);
         mProgressBar = findViewById(R.id.progress);
         mStatusView = findViewById(R.id.status);
